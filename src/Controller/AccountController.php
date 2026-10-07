@@ -207,8 +207,11 @@ final class AccountController extends AbstractController
             $currentPassword = (string) $request->request->get('current_password', '');
             $newPassword = (string) $request->request->get('new_password', '');
             $confirmPassword = (string) $request->request->get('confirm_password', '');
+            $hasStoredPassword = trim($user->getPassword()) !== '';
+            $isLoginLinkSession = (int) $request->getSession()->get('auth_login_link_user_id') === $user->getId();
+            $requiresCurrentPassword = $hasStoredPassword && !$isLoginLinkSession;
 
-            if (!$passwordHasher->isPasswordValid($user, $currentPassword)) {
+            if ($requiresCurrentPassword && !$passwordHasher->isPasswordValid($user, $currentPassword)) {
                 $this->addFlash('error', 'Le mot de passe actuel est incorrect.');
                 return $this->redirectToRoute('app_account_password');
             }
@@ -223,7 +226,7 @@ final class AccountController extends AbstractController
                 return $this->redirectToRoute('app_account_password');
             }
 
-            if ($passwordHasher->isPasswordValid($user, $newPassword)) {
+            if ($hasStoredPassword && $passwordHasher->isPasswordValid($user, $newPassword)) {
                 $this->addFlash('error', 'Le nouveau mot de passe doit être différent de l’actuel.');
                 return $this->redirectToRoute('app_account_password');
             }
@@ -231,6 +234,7 @@ final class AccountController extends AbstractController
             $user->setPassword($passwordHasher->hashPassword($user, $newPassword));
             $user->eraseCredentials();
             $em->flush();
+            $request->getSession()->remove('auth_login_link_user_id');
 
             $this->addFlash('success', 'Votre mot de passe a été mis à jour.');
             return $this->redirectToRoute('app_account_password');
@@ -238,6 +242,8 @@ final class AccountController extends AbstractController
 
         return $this->render('account/password.html.twig', [
             'userEmail' => $user->getEmail(),
+            'requiresCurrentPassword' => trim($user->getPassword()) !== ''
+                && (int) $request->getSession()->get('auth_login_link_user_id') !== $user->getId(),
         ]);
     }
 }

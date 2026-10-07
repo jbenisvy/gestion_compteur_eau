@@ -33,6 +33,13 @@ final class TwoFactorLoginSubscriber implements EventSubscriberInterface
             return;
         }
 
+        $request = $event->getRequest();
+        if ($request->attributes->get('_route') === 'app_login_check') {
+            $request->getSession()->set('auth_login_link_user_id', $user->getId());
+        } else {
+            $request->getSession()->remove('auth_login_link_user_id');
+        }
+
         $this->twoFactorAccessManager->clearVerified();
 
         if (!$this->twoFactorAccessManager->requiresChallenge($user)) {

@@ -87,11 +87,6 @@ class UserCrudController extends AbstractCrudController
             return;
         }
 
-        if ($isNew && $user->getPassword() === '') {
-            $randomPassword = bin2hex(random_bytes(24));
-            $user->setPassword($this->passwordHasher->hashPassword($user, $randomPassword));
-        }
-
         $user->eraseCredentials();
     }
 }

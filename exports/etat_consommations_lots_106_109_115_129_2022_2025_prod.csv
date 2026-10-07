@@ -1,0 +1,65 @@
+annee;numero_lot;coproprietaire;nature;emplacement;numero_compteur;index_n1;index_n;index_reel_reference;index_virtuel;index_compteur_demonte;index_nouveau_compteur;consommation;forfait_applique;forfait_valeur;etat;commentaire
+2022;106;"N/A KENTAOUI";EC;Cuisine;IMP-106-CUI-EC;140;140;;315;;;0.000;oui;0.000;"Compteur bloqué";"FORFAIT car cuisine ne tourne pas"
+2022;106;"N/A KENTAOUI";EC;"Salle de bain";IMP-106-SAL-EC;473;487;;487;;;14.000;non;;"En fonctionnement";"FORFAIT car cuisine ne tourne pas"
+2022;106;"N/A KENTAOUI";EF;Cuisine;IMP-106-CUI-EF;243;255;;255;;;12.000;non;;"En fonctionnement";OK
+2022;106;"N/A KENTAOUI";EF;"Salle de bain";IMP-106-SAL-EF;1014;1055;;1055;;;41.000;non;;"En fonctionnement";OK
+2022;109;"PRIETO OSCAR";EC;Cuisine;IMP-109-CUI-EC;15;15;;15;;;0.000;non;;"En fonctionnement";"OK (pas de locataire) | Logement inoccupé"
+2022;109;"PRIETO OSCAR";EC;"Salle de bain";IMP-109-SAL-EC;43;43;;43;;;0.000;non;;"En fonctionnement";"OK (pas de locataire) | Logement inoccupé"
+2022;109;"PRIETO OSCAR";EF;Cuisine;IMP-109-CUI-EF;20;20;;20;;;0.000;non;;"En fonctionnement";"Pas de locataire. Ok | Logement inoccupé"
+2022;109;"PRIETO OSCAR";EF;"Salle de bain";IMP-109-SAL-EF;72;72;;72;;;0.000;non;;"En fonctionnement";"Pas de locataire. Ok | Logement inoccupé"
+2022;115;"JEREMY ET NICOLE NAKACHE";EC;Cuisine;IMP-115-CUI-EC;23;23;;198;;;0.000;oui;0.000;"Index Compteur non communiqué";"FORFAIT car pas de relevés | Aucun forfait appliqué car en attente des relevés qui n'ont pas été communiqués au final"
+2022;115;"JEREMY ET NICOLE NAKACHE";EC;"Salle de bain";IMP-115-SAL-EC;149;149;;324;;;35.000;oui;35.000;"Index Compteur non communiqué";"FORFAIT car pas de relevés | Aucun forfait appliqué car en attente des relevés qui n'ont pas été communiqués au final"
+2022;115;"JEREMY ET NICOLE NAKACHE";EF;Cuisine;IMP-115-CUI-EF;82;82;;282;;;40.000;oui;40.000;"Index Compteur non communiqué";"pas de relevé ??? FORFAIT | Aucun forfait appliqué car en attente des relevés qui n'ont pas été communiqués au final"
+2022;115;"JEREMY ET NICOLE NAKACHE";EF;"Salle de bain";IMP-115-SAL-EF;2;2;;202;;;0.000;oui;0.000;"Index Compteur non communiqué";"pas de relevé ??? FORFAIT | Aucun forfait appliqué car en attente des relevés qui n'ont pas été communiqués au final"
+2022;129;"N/A ENNUYER";EC;Cuisine;IMP-129-CUI-EC;0;0;;0;;;0.000;non;;"Suppression définitive d'un compteur";"FORFAIT - Pb de compteur"
+2022;129;"N/A ENNUYER";EC;"Salle de bain";150602/15;19;19;;159;;;35.000;oui;35.000;"Compteur bloqué";"FORFAIT - Pb de compteur"
+2022;129;"N/A ENNUYER";EF;Cuisine;IMP-129-CUI-EF;0;0;;0;;;0.000;non;;"Suppression définitive d'un compteur";"Plus de compteurs dans la cuisine"
+2022;129;"N/A ENNUYER";EF;"Salle de bain";95191318;412;435;;435;;;23.000;non;;"En fonctionnement";"Plus de compteurs dans la cuisine"
+2023;106;"N/A KENTAOUI";EC;Cuisine;IMP-106-CUI-EC;140;140;;350;;;0.000;oui;0.000;"Compteur bloqué";"FORFAIT car cuisine ne tourne pas"
+2023;106;"N/A KENTAOUI";EC;"Salle de bain";IMP-106-SAL-EC;487;506;;506;;;19.000;non;;"En fonctionnement";"FORFAIT car cuisine ne tourne pas"
+2023;106;"N/A KENTAOUI";EF;Cuisine;IMP-106-CUI-EF;255;267;;267;;;12.000;non;;"En fonctionnement";OK
+2023;106;"N/A KENTAOUI";EF;"Salle de bain";IMP-106-SAL-EF;1055;1108;;1108;;;53.000;non;;"En fonctionnement";OK
+2023;109;"PRIETO OSCAR";EC;Cuisine;IMP-109-CUI-EC;15;15;;15;;;0.000;non;;"En fonctionnement";"Logement inoccupé"
+2023;109;"PRIETO OSCAR";EC;"Salle de bain";IMP-109-SAL-EC;43;43;;43;;;0.000;non;;"En fonctionnement";"Logement inoccupé"
+2023;109;"PRIETO OSCAR";EF;Cuisine;IMP-109-CUI-EF;20;20;;20;;;0.000;non;;"En fonctionnement";"Logement inoccupé"
+2023;109;"PRIETO OSCAR";EF;"Salle de bain";IMP-109-SAL-EF;72;72;;72;;;0.000;non;;"En fonctionnement";"Logement inoccupé"
+2023;115;"JEREMY ET NICOLE NAKACHE";EC;Cuisine;IMP-115-CUI-EC;23;23;;233;;;0.000;oui;0.000;"Index Compteur non communiqué";"FORFAIT car pas de relevés | Application des forfaits 2023 ainsi que ceux de 2022 pour régularisation"
+2023;115;"JEREMY ET NICOLE NAKACHE";EC;"Salle de bain";IMP-115-SAL-EC;149;149;;359;;;35.000;oui;35.000;"Index Compteur non communiqué";"FORFAIT car pas de relevés | Application des forfaits 2023 ainsi que ceux de 2022 pour régularisation"
+2023;115;"JEREMY ET NICOLE NAKACHE";EF;Cuisine;IMP-115-CUI-EF;82;82;;322;;;40.000;oui;40.000;"Index Compteur non communiqué";"FORFAIT car pas de relevés | Application des forfaits 2023 ainsi que ceux de 2022 pour régularisation"
+2023;115;"JEREMY ET NICOLE NAKACHE";EF;"Salle de bain";IMP-115-SAL-EF;2;2;;242;;;0.000;oui;0.000;"Index Compteur non communiqué";"FORFAIT car pas de relevés | Application des forfaits 2023 ainsi que ceux de 2022 pour régularisation"
+2023;129;"N/A ENNUYER";EC;Cuisine;IMP-129-CUI-EC;0;0;;0;;;0.000;non;;"Suppression définitive d'un compteur";
+2023;129;"N/A ENNUYER";EC;"Salle de bain";150602/15;19;19;;194;;;35.000;oui;35.000;"Compteur bloqué";
+2023;129;"N/A ENNUYER";EF;Cuisine;IMP-129-CUI-EF;0;0;;0;;;0.000;non;;"Suppression définitive d'un compteur";
+2023;129;"N/A ENNUYER";EF;"Salle de bain";95191318;435;463;;463;;;28.000;non;;"En fonctionnement";
+2024;106;"N/A KENTAOUI";EC;Cuisine;IMP-106-CUI-EC;140;140;;140;;;0.000;non;;"Compteur bloqué";"FORFAIT car cuisine ne tourne pas"
+2024;106;"N/A KENTAOUI";EC;"Salle de bain";IMP-106-SAL-EC;506;510;;510;;;4.000;non;;"En fonctionnement";"FORFAIT car cuisine ne tourne pas"
+2024;106;"N/A KENTAOUI";EF;Cuisine;IMP-106-CUI-EF;267;278;;278;;;11.000;non;;"En fonctionnement";OK
+2024;106;"N/A KENTAOUI";EF;"Salle de bain";IMP-106-SAL-EF;1108;1151;;1151;;;43.000;non;;"En fonctionnement";OK
+2024;109;"PRIETO OSCAR";EC;Cuisine;IMP-109-CUI-EC;15;15;;15;15;;0.000;non;;"Appartement inoccupé";
+2024;109;"PRIETO OSCAR";EC;"Salle de bain";IMP-109-SAL-EC;43;43;;43;43;;0.000;non;;"Appartement inoccupé";
+2024;109;"PRIETO OSCAR";EF;Cuisine;IMP-109-CUI-EF;20;20;;20;20;;0.000;non;;"Appartement inoccupé";
+2024;109;"PRIETO OSCAR";EF;"Salle de bain";IMP-109-SAL-EF;72;72;;72;72;;0.000;non;;"Appartement inoccupé";
+2024;115;"JEREMY ET NICOLE NAKACHE";EC;Cuisine;IMP-115-CUI-EC;23;23;;308;;;0.000;oui;0.000;"Index Compteur non communiqué";"FORFAIT car pas de relevés"
+2024;115;"JEREMY ET NICOLE NAKACHE";EC;"Salle de bain";IMP-115-SAL-EC;149;149;;434;;;0.000;oui;0.000;"Index Compteur non communiqué";"FORFAIT car pas de relevés"
+2024;115;"JEREMY ET NICOLE NAKACHE";EF;Cuisine;IMP-115-CUI-EF;82;82;;472;;;0.000;oui;0.000;"Index Compteur non communiqué";"FORFAIT car pas de relevés"
+2024;115;"JEREMY ET NICOLE NAKACHE";EF;"Salle de bain";IMP-115-SAL-EF;2;2;;392;;;0.000;oui;0.000;"Index Compteur non communiqué";"FORFAIT car pas de relevés"
+2024;129;"N/A ENNUYER";EC;Cuisine;IMP-129-CUI-EC;0;0;;0;;;0.000;non;;"Suppression définitive d'un compteur";
+2024;129;"N/A ENNUYER";EC;"Salle de bain";150602/15;19;19;;19;;;0.000;non;;"Compteur bloqué";
+2024;129;"N/A ENNUYER";EF;Cuisine;IMP-129-CUI-EF;0;0;;0;;;0.000;non;;"Suppression définitive d'un compteur";
+2024;129;"N/A ENNUYER";EF;"Salle de bain";95191318;463;482;;482;;;19.000;non;;"En fonctionnement";
+2025;106;"N/A KENTAOUI";EC;Cuisine;IMP-106-CUI-EC;140;3;;3;140;3;3.000;non;;"Nouveau Compteur";
+2025;106;"N/A KENTAOUI";EC;"Salle de bain";IMP-106-SAL-EC;510;510;;585;510;;75.000;oui;75.000;"Compteur bloqué";
+2025;106;"N/A KENTAOUI";EF;Cuisine;IMP-106-CUI-EF;278;;;8;278;8;8.000;non;;"Nouveau Compteur";"Compteur changé en avril 2025"
+2025;106;"N/A KENTAOUI";EF;"Salle de bain";IMP-106-SAL-EF;1151;1198;;1198;1151;;47.000;non;;"En fonctionnement";
+2025;109;"PRIETO OSCAR";EC;Cuisine;IMP-109-CUI-EC;15;15;;15;0;;0.000;non;;"Appartement inoccupé";
+2025;109;"PRIETO OSCAR";EC;"Salle de bain";IMP-109-SAL-EC;43;43;;43;0;;0.000;non;;"Appartement inoccupé";
+2025;109;"PRIETO OSCAR";EF;Cuisine;IMP-109-CUI-EF;20;20;;20;0;;0.000;non;;"Appartement inoccupé";
+2025;109;"PRIETO OSCAR";EF;"Salle de bain";IMP-109-SAL-EF;72;72;;72;0;;0.000;non;;"Appartement inoccupé";
+2025;115;"JEREMY ET NICOLE NAKACHE";EC;Cuisine;IMP-115-CUI-EC;23;23;;383;23;;75.000;oui;75.000;"Index Compteur non communiqué";
+2025;115;"JEREMY ET NICOLE NAKACHE";EC;"Salle de bain";IMP-115-SAL-EC;149;149;;509;149;;75.000;oui;75.000;"Index Compteur non communiqué";
+2025;115;"JEREMY ET NICOLE NAKACHE";EF;Cuisine;IMP-115-CUI-EF;82;82;;622;82;;150.000;oui;150.000;"Index Compteur non communiqué";
+2025;115;"JEREMY ET NICOLE NAKACHE";EF;"Salle de bain";IMP-115-SAL-EF;2;2;;542;2;;150.000;oui;150.000;"Index Compteur non communiqué";
+2025;129;"N/A RAINGEARD CIE";EC;Cuisine;IMP-129-CUI-EC;0;;;;0;;0.000;non;;"Suppression définitive d'un compteur";
+2025;129;"N/A RAINGEARD CIE";EC;"Salle de bain";150602/15;19;19;;269;19;;75.000;oui;75.000;"Compteur bloqué";
+2025;129;"N/A RAINGEARD CIE";EF;Cuisine;IMP-129-CUI-EF;0;;;;0;;0.000;non;;"Suppression définitive d'un compteur";
+2025;129;"N/A RAINGEARD CIE";EF;"Salle de bain";95191318;482;507;;507;482;;25.000;non;;"En fonctionnement";
