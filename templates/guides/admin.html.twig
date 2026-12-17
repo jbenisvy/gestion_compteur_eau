@@ -42,13 +42,12 @@
     <div class="col-xl-6">
       <article class="card h-100 border-0 shadow-sm">
         <div class="card-body">
-          <h3 class="h5">Page 2: Dashboard admin</h3>
-          <p class="mb-1">Route: <code>/admin</code></p>
+          <h3 class="h5">2. Accueil administrateur</h3>
           <ol class="mb-0">
-            <li>Verifiez l'annee active.</li>
-            <li>Liste des lots au format: <strong>Lot XX Coproprietaire actif Description</strong>.</li>
-            <li>Accedez aux modules Historique, Tableau, Parametres, Transfert, EasyAdmin.</li>
-            <li>Utilisez le bouton <code>Evenements de l'annee</code> pour ouvrir la synthese annuelle.</li>
+            <li>Vérifiez l’année active en haut de la page.</li>
+            <li>Dans <strong>Accès rapides</strong>, ouvrez la saisie des relevés, les formulaires papier, l’historique ou la facturation.</li>
+            <li>Dans <strong>Lots disponibles</strong>, triez la liste ou recherchez un numéro, un nom ou un emplacement. Sélectionnez un lot pour ouvrir son historique.</li>
+            <li>Retrouvez les statistiques, les paramètres, les comptes et les autres fonctions dans <strong>Tous les outils</strong>.</li>
           </ol>
         </div>
       </article>
@@ -57,11 +56,12 @@
     <div class="col-xl-6">
       <article class="card h-100 border-0 shadow-sm">
         <div class="card-body">
-          <h3 class="h5">Page 3: Parametres forfaits</h3>
-          <p class="mb-1">Route: <code>/admin/parametres</code></p>
+          <h3 class="h5">3. Ouvrir une année de saisie</h3>
           <ol class="mb-0">
-            <li>Definissez l'annee active de saisie.</li>
-            <li>Configurez forfait EC/EF par annee.</li>
+            <li>Depuis l’accueil administrateur, ouvrez <strong>Paramètres</strong>.</li>
+            <li>Dans <strong>Année active de saisie</strong>, indiquez l’année souhaitée puis cliquez sur <strong>Définir l’année active</strong>.</li>
+            <li>Dans <strong>Saisie copropriétaire</strong>, vérifiez si la saisie est autorisée ou bloquée. Ce verrou ne bloque pas l’administrateur.</li>
+            <li>Renseignez les forfaits et, lorsqu’ils sont connus, les tarifs de l’année dans la section <strong>Édition</strong>.</li>
           </ol>
         </div>
       </article>
@@ -178,16 +178,15 @@
     <div class="col-xl-6">
       <article class="card h-100 border-0 shadow-sm">
         <div class="card-body">
-          <h3 class="h5">Page 11: Saisie par lot (admin)</h3>
-          <p class="mb-1">Route: <code>/saisie/{lotId}/{annee}</code></p>
+          <h3 class="h5">11. Modifier les relevés d’un lot</h3>
           <ol class="mb-2">
-            <li>Meme ecran que le coproprietaire.</li>
-            <li>Barre filtre: tri <code>Lot</code>/<code>Nom coproprietaire</code> + annee + Aller.</li>
-            <li>Libelles: <code>Ind. n-1</code> et <code>Ind. n</code>.</li>
-            <li>Le commentaire est modifiable et enregistre sur l'annee en cours.</li>
-            <li>La consommation se recalcule automatiquement a l'enregistrement.</li>
+            <li>Ouvrez <strong>Saisir les relevés</strong> depuis l’accueil, ou <strong>Modifier ce lot</strong> depuis la sélection des formulaires papier.</li>
+            <li>Choisissez le lot et l’année active, puis cliquez sur <strong>Aller</strong> si vous utilisez les sélecteurs.</li>
+            <li>Pour chaque compteur, contrôlez l’état, l’index précédent et les commentaires. Modifiez l’état ou le commentaire si nécessaire, puis enregistrez le lot.</li>
+            <li>L’état enregistré devient l’état du compteur jusqu’à une nouvelle modification. Le commentaire est enregistré pour l’année affichée.</li>
+            <li>Les autres années sont consultables en lecture seule. La consommation est calculée lors de l’enregistrement.</li>
           </ol>
-          <span class="badge text-bg-warning">Lecture seule si annee non active</span>
+          <span class="badge text-bg-warning">Vérifiez l’année avant de modifier</span>
         </div>
       </article>
     </div>
@@ -215,6 +214,20 @@
           </div>
         </div>
       </article>
+    </div>
+    <div class="col-12">
+      <article class="card border-0 shadow-sm"><div class="card-body">
+        <h3 class="h5">13. Préparer et imprimer les fiches papier</h3>
+        <ol>
+          <li>Ouvrez <strong>Formulaires papier</strong> depuis les accès rapides ou <strong>Imprimer formulaires</strong> dans le menu. Vérifiez l’année sélectionnée.</li>
+          <li>Pour corriger un état ou ajouter un commentaire avant distribution, choisissez <strong>Modifier ce lot</strong>, faites les changements dans la saisie individuelle et enregistrez. Revenez ensuite à la sélection des fiches.</li>
+          <li>Vérifiez l’occupant dans la saisie individuelle : le champ « occupant » du lot est repris dans la zone du locataire sur le formulaire papier. Si sa valeur est « Non précisé », la zone reste vide. Ce champ ne distingue pas automatiquement un locataire d’un propriétaire.</li>
+          <li>Choisissez <strong>Imprimer toutes les fiches</strong>, ou cochez les lots souhaités puis choisissez <strong>Imprimer la sélection</strong>.</li>
+          <li>Dans l’aperçu, contrôlez les noms, l’année, les états et les commentaires enregistrés. L’index de l’année en cours et les zones grisées restent à compléter sur papier.</li>
+          <li>Cliquez sur <strong>Lancer l’impression</strong> et vérifiez l’aperçu du navigateur. Les fiches sont compactées si nécessaire ; si un commentaire exige plusieurs pages, l’en-tête du lot est répété sur les pages suivantes.</li>
+        </ol>
+        <p class="mb-0">Les modifications d’état et de commentaire doivent être enregistrées avant de rouvrir l’aperçu pour qu’elles figurent sur les fiches.</p>
+      </div></article>
     </div>
   </section>
 </div>
