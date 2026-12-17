@@ -42,7 +42,8 @@
 
         <div class="paper-field paper-blank">
           <span class="paper-label">Nom du locataire (si le logement est en location)</span>
-          <span class="paper-value paper-fill-zone"></span>
+          {% set occupant = fiche.lot.occupant|trim %}
+          <span class="paper-value paper-fill-zone">{{ occupant|lower == 'non précisé' ? '' : occupant }}</span>
         </div>
 
         </th></tr></thead><tbody><tr><td>
