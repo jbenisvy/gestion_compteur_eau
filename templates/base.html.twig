@@ -20,7 +20,7 @@
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
         crossorigin="anonymous"
       >
-      <link href="{{ asset('css/app.css') }}?v=20261217-print2" rel="stylesheet">
+      <link href="{{ asset('css/app.css') }}?v=20261217-navigation1" rel="stylesheet">
     {% endblock %}
 
     {# ✅ Un seul bloc javascripts, avec importmap si tu l’utilises #}
@@ -35,6 +35,7 @@
     {% endblock %}
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
     <div class="app-shell">
       <header class="topbar navbar navbar-light">
         <div class="brand">
@@ -53,7 +54,7 @@
           <span class="hamburger-label">Menu</span>
         </button>
 
-        <nav class="topnav desktop-nav">
+        <nav class="topnav desktop-nav" aria-label="Navigation principale">
           {% if app.user and is_granted('ROLE_ADMIN') %}
             <a class="print-btn" href="{{ path('admin_print_forms_select') }}">Imprimer formulaires</a>
           {% endif %}
@@ -94,7 +95,7 @@
           <strong>Menu</strong>
           <button id="mobileMenuClose" type="button" class="mobile-menu-close" aria-label="Fermer">✕</button>
         </div>
-        <nav class="topnav topnav-mobile">
+        <nav class="topnav topnav-mobile" aria-label="Navigation mobile">
           {% if app.user and is_granted('ROLE_ADMIN') %}
             <a class="print-btn" href="{{ path('admin_print_forms_select') }}">Imprimer formulaires</a>
           {% endif %}
@@ -129,7 +130,7 @@
           {% endif %}
         </nav>
       </aside>
-      <main class="page">
+      <main class="page" id="main-content" tabindex="-1">
         {% set currentRoute = app.request.attributes.get('_route') ?? '' %}
         {% set backExcludedRoutes = [
           'home',
@@ -188,6 +189,7 @@
           menuOverlay.hidden = false;
           menuButton.setAttribute('aria-expanded', 'true');
           body.classList.add('menu-open');
+          if (menuClose) menuClose.focus();
         }
 
         function closeMenu() {
@@ -221,7 +223,16 @@
           }
         }
         );
-        menuClose && menuClose.addEventListener('click', closeMenu);
+        menuClose && menuClose.addEventListener('click', function () { closeMenu(); menuButton.focus(); });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && !menuPanel.hidden) { closeMenu(); menuButton.focus(); }
+        });
+        document.querySelectorAll('.topnav a').forEach(function (link) {
+          var target = new URL(link.href, window.location.href);
+          if (target.origin === window.location.origin && target.pathname === window.location.pathname) {
+            link.setAttribute('aria-current', 'page');
+          }
+        });
         menuOverlay.addEventListener('click', closeMenu);
 
         menuPanel.querySelectorAll('a, button.print-btn').forEach(function (el) {

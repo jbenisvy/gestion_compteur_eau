@@ -3,80 +3,61 @@
 {% block title %}Administration{% endblock %}
 
 {% block body %}
-<section class="hero">
+<section class="workspace-heading">
   <div>
-    <h1>Console administrateur</h1>
-    <p>Année active : <strong>{{ anneeActive }}</strong></p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="{{ path('admin_historique') }}">Historique global</a>
-      <a class="btn btn-ghost" href="{{ path('admin_dashboard_events') }}">Événements de l’année</a>
-      <a class="btn btn-ghost" href="{{ path('admin_facturation') }}">Facturation</a>
-      <a class="btn btn-ghost" href="{{ path('admin_stats') }}">Statistiques</a>
-      <a class="btn btn-ghost" href="{{ path('admin_print_forms_select') }}">Imprimer formulaires papier</a>
-      <a class="btn btn-ghost" href="{{ path('admin_tableau') }}">Tableau global</a>
-      <a class="btn btn-ghost" href="{{ path('admin_auth_links') }}">Liens de connexion</a>
-      <a class="btn btn-ghost" href="{{ path('admin_compteurs_reference') }}">Référentiel compteurs</a>
-      <a class="btn btn-ghost" href="{{ path('admin_export_contacts_json') }}">Exporter contacts (JSON)</a>
-      <a class="btn btn-ghost" href="{{ path('admin_export_contacts_csv') }}">Exporter contacts (CSV)</a>
-      <a class="btn btn-ghost" href="{{ path('admin_parametres') }}">Paramètres</a>
-      <a class="btn btn-ghost" href="{{ path('admin_lot_transfer') }}">Transférer un lot</a>
-      <a class="btn btn-ghost" href="{{ path('admin_easy') }}">EasyAdmin</a>
-      <a class="btn btn-ghost" href="{{ path('saisie_index_form', { lotId: lots[0].id ?? 1, annee: anneeActive }) }}">Saisie par lot</a>
-    </div>
+    <span class="workspace-eyebrow">Espace administrateur</span>
+    <h1>Gestion de la copropriété</h1>
+    <p>Retrouvez les relevés, les documents et les outils de gestion.</p>
   </div>
-  <div class="card">
-    <h3>Tri des lots</h3>
-    <form method="get">
-      <div class="form-row">
-        <label for="sortBy">Trier par</label>
-        <select name="sortBy" onchange="this.form.submit()">
-          <option value="lot" {{ sortBy|default('lot') == 'lot' ? 'selected' : '' }}>N° lot</option>
-          <option value="copro" {{ sortBy|default('lot') == 'copro' ? 'selected' : '' }}>Nom copropriétaire</option>
-          <option value="etage" {{ sortBy|default('lot') == 'etage' ? 'selected' : '' }}>Étage</option>
-        </select>
-      </div>
-      <div class="form-row">
-        <label for="sortDir">Ordre</label>
-        <select name="sortDir" onchange="this.form.submit()">
-          <option value="asc" {{ sortDir|default('asc') == 'asc' ? 'selected' : '' }}>Croissant</option>
-          <option value="desc" {{ sortDir|default('asc') == 'desc' ? 'selected' : '' }}>Décroissant</option>
-        </select>
-      </div>
-    </form>
-  </div>
-  <div class="card">
-    <h3>Lots disponibles</h3>
-    {% if lots is empty %}
-      <p>Aucun lot n’est enregistré.</p>
-    {% else %}
-      <ul class="list">
-        {% for lot in lots %}
-          <li>
-            <a href="{{ path('admin_historique', { lotId: lot.id, sortBy: sortBy|default('lot'), sortDir: sortDir|default('asc') }) }}">
-              Lot {{ lot.numeroLot }}
-              {% if activeCoproNames[lot.id] is defined and activeCoproNames[lot.id] %}
-                — {{ activeCoproNames[lot.id] }}
-              {% else %}
-                — N/A
-              {% endif %}
-              — {{ lot.emplacement }}
-              <span class="badge">Historique</span>
-            </a>
-          </li>
-        {% endfor %}
-      </ul>
-    {% endif %}
+  <span class="workspace-year">Année active <strong>{{ anneeActive }}</strong></span>
+</section>
+
+<section class="workspace-section" aria-labelledby="admin-actions-title">
+  <div class="workspace-section-heading"><div><h2 id="admin-actions-title">Accès rapides</h2><p>Les actions les plus utilisées pour la campagne en cours.</p></div></div>
+  <div class="workspace-actions">
+    {% if lots is not empty %}<a class="workspace-action workspace-action-primary" href="{{ path('saisie_index_form', { lotId: lots[0].id, annee: anneeActive }) }}"><strong>Saisir les relevés</strong><span>Ouvrir la saisie par lot</span></a>{% endif %}
+    <a class="workspace-action" href="{{ path('admin_print_forms_select') }}"><strong>Formulaires papier</strong><span>Préparer et imprimer les fiches</span></a>
+    <a class="workspace-action" href="{{ path('admin_historique') }}"><strong>Historique global</strong><span>Consulter les relevés par lot</span></a>
+    <a class="workspace-action" href="{{ path('admin_facturation') }}"><strong>Facturation</strong><span>Consulter les montants et consommations</span></a>
   </div>
 </section>
 
-<section class="grid">
-  <article class="card">
-    <h3>Correctifs exceptionnels</h3>
-    <p>Les corrections d’historique doivent être tracées et limitées aux cas nécessaires.</p>
-  </article>
-  <article class="card">
-    <h3>Gestion des données</h3>
-    <p>Import et mise à jour des lots, compteurs et relevés.</p>
-  </article>
+<section class="workspace-section workspace-lots card" aria-labelledby="admin-lots-title">
+  <div class="workspace-section-heading"><div><h2 id="admin-lots-title">Lots disponibles</h2><p>Sélectionnez un lot pour consulter son historique.</p></div><span class="workspace-count">{{ lots|length }} lot{{ lots|length > 1 ? 's' : '' }}</span></div>
+  <form method="get" class="workspace-filters">
+    <div><label for="sortBy">Trier par</label><select id="sortBy" name="sortBy" onchange="this.form.submit()"><option value="lot" {{ sortBy|default('lot') == 'lot' ? 'selected' : '' }}>N° lot</option><option value="copro" {{ sortBy|default('lot') == 'copro' ? 'selected' : '' }}>Nom copropriétaire</option><option value="etage" {{ sortBy|default('lot') == 'etage' ? 'selected' : '' }}>Étage</option></select></div>
+    <div><label for="sortDir">Ordre</label><select id="sortDir" name="sortDir" onchange="this.form.submit()"><option value="asc" {{ sortDir|default('asc') == 'asc' ? 'selected' : '' }}>Croissant</option><option value="desc" {{ sortDir|default('asc') == 'desc' ? 'selected' : '' }}>Décroissant</option></select></div>
+    <noscript><button class="btn btn-ghost" type="submit">Appliquer le tri</button></noscript>
+    <div class="workspace-search"><label for="lot-search">Rechercher un lot</label><input id="lot-search" type="search" placeholder="N° de lot, nom, emplacement" autocomplete="off"></div>
+  </form>
+  {% if lots is empty %}<p>Aucun lot n’est enregistré.</p>{% else %}
+    <ul class="list workspace-lot-list" id="admin-lot-list">
+      {% for lot in lots %}<li><a href="{{ path('admin_historique', { lotId: lot.id, sortBy: sortBy|default('lot'), sortDir: sortDir|default('asc') }) }}"><span><strong>Lot {{ lot.numeroLot }}</strong> · {{ activeCoproNames[lot.id]|default('') ?: 'Copropriétaire non renseigné' }} · {{ lot.emplacement }}</span><span class="badge">Historique →</span></a></li>{% endfor %}
+    </ul>
+    <p id="lot-search-empty" hidden>Aucun lot ne correspond à votre recherche.</p>
+  {% endif %}
 </section>
+
+<section class="workspace-section" aria-labelledby="admin-tools-title">
+  <div class="workspace-section-heading"><div><h2 id="admin-tools-title">Tous les outils</h2><p>Consultez les données ou gérez la configuration.</p></div></div>
+  <div class="workspace-tool-groups">
+    <article class="card"><h3>Suivi et analyses</h3><div class="workspace-links"><a href="{{ path('admin_dashboard_events') }}">Événements de l’année →</a><a href="{{ path('admin_stats') }}">Statistiques →</a><a href="{{ path('admin_tableau') }}">Tableau global →</a></div></article>
+    <article class="card"><h3>Lots et compteurs</h3><div class="workspace-links"><a href="{{ path('admin_compteurs_reference') }}">Référentiel compteurs →</a><a href="{{ path('admin_lot_transfer') }}">Transférer un lot →</a><a href="{{ path('admin_easy') }}">Administration des données →</a></div></article>
+    <article class="card"><h3>Comptes et paramètres</h3><div class="workspace-links"><a href="{{ path('admin_auth_links') }}">Liens de connexion →</a><a href="{{ path('admin_parametres') }}">Paramètres →</a><a href="{{ path('admin_export_contacts_json') }}">Exporter les contacts (JSON) →</a><a href="{{ path('admin_export_contacts_csv') }}">Exporter les contacts (CSV) →</a></div></article>
+  </div>
+</section>
+<script>
+  (function () {
+    var input = document.getElementById('lot-search');
+    var list = document.getElementById('admin-lot-list');
+    var empty = document.getElementById('lot-search-empty');
+    if (!input || !list) return;
+    function normalize(value) { return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
+    input.addEventListener('input', function () {
+      var query = normalize(input.value), count = 0;
+      list.querySelectorAll('li').forEach(function (item) { var match = normalize(item.textContent).includes(query); item.hidden = !match; if (match) count++; });
+      empty.hidden = count !== 0;
+    });
+  })();
+</script>
 {% endblock %}

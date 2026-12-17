@@ -1,45 +1,11 @@
 {% extends 'base.html.twig' %}
-
 {% block title %}Mes lots{% endblock %}
-
 {% block body %}
-<section class="hero">
-  <div>
-    <h1>Bonjour {{ copro.nomComplet }}</h1>
-    <p>Année de saisie active : <strong>{{ anneeActive }}</strong></p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="{{ path('copro_historique') }}">Voir mon historique</a>
-      <a class="btn btn-ghost" href="{{ path('copro_facturation') }}">Ma facturation</a>
-    </div>
-  </div>
-  <div class="card">
-    <h3>Vos lots rattachés</h3>
-    {% if lots is empty %}
-      <p>Aucun lot actif n’est rattaché à votre compte.</p>
-    {% else %}
-      <ul class="list">
-        {% for lot in lots %}
-          <li>
-            <a href="{{ path('saisie_index_form', { lotId: lot.id, annee: anneeActive }) }}">
-              {% set activeCopro = lot.getCoproprietaire(date()) %}
-              Lot {{ lot.numeroLot }} {{ activeCopro ? activeCopro.nomComplet : 'N/A' }} {{ lot.emplacement }}
-              <span class="badge">Saisie {{ anneeActive }}</span>
-            </a>
-          </li>
-        {% endfor %}
-      </ul>
-    {% endif %}
-  </div>
+<section class="workspace-heading"><div><span class="workspace-eyebrow">Espace copropriétaire</span><h1>Bonjour {{ copro.nomComplet }}</h1><p>Retrouvez vos lots et suivez votre consommation d’eau.</p></div><span class="workspace-year">Année de saisie <strong>{{ anneeActive }}</strong></span></section>
+<section class="workspace-section card" aria-labelledby="copro-lots-title">
+  <div class="workspace-section-heading"><div><h2 id="copro-lots-title">Vos lots</h2><p>Choisissez un lot pour saisir ou consulter ses index.</p></div><span class="workspace-count">{{ lots|length }} lot{{ lots|length > 1 ? 's' : '' }}</span></div>
+  {% if lots is empty %}<p>Aucun lot actif n’est rattaché à votre compte. Contactez l’administrateur si cette situation est inattendue.</p>{% else %}<ul class="list workspace-lot-list">{% for lot in lots %}<li><a href="{{ path('saisie_index_form', { lotId: lot.id, annee: anneeActive }) }}"><span><strong>Lot {{ lot.numeroLot }}</strong> · {{ lot.emplacement }}</span><span class="badge">Saisie {{ anneeActive }} →</span></a></li>{% endfor %}</ul>{% endif %}
 </section>
-
-<section class="grid">
-  <article class="card">
-    <h3>Consignes</h3>
-    <p>Si un compteur est remplacé ou bloqué, précisez-le lors de la saisie.</p>
-  </article>
-  <article class="card">
-    <h3>Support</h3>
-    <p>Contactez l’administrateur en cas de difficulté d’accès ou de saisie.</p>
-  </article>
-</section>
+<section class="workspace-section" aria-labelledby="copro-links-title"><div class="workspace-section-heading"><div><h2 id="copro-links-title">Votre suivi</h2><p>Consultez les données de vos lots.</p></div></div><div class="workspace-actions"><a class="workspace-action" href="{{ path('copro_historique') }}"><strong>Historique</strong><span>Retrouver vos relevés précédents</span></a><a class="workspace-action" href="{{ path('copro_facturation') }}"><strong>Ma facturation</strong><span>Consulter vos consommations et montants</span></a><a class="workspace-action" href="{{ path('guides_index') }}"><strong>Besoin d’aide ?</strong><span>Consulter les guides d’utilisation</span></a></div></section>
+<div class="workspace-note">Si un compteur est remplacé ou bloqué, précisez-le lors de la saisie. En cas de difficulté, contactez l’administrateur.</div>
 {% endblock %}

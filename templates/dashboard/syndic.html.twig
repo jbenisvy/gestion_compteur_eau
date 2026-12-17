@@ -1,21 +1,7 @@
 {% extends 'base.html.twig' %}
-
 {% block title %}Espace syndic{% endblock %}
-
 {% block body %}
-<section class="hero">
-  <div>
-    <h1>Espace syndic / conseil syndical</h1>
-    <p>Année active : <strong>{{ anneeActive }}</strong></p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="{{ path('admin_facturation') }}">Facturation</a>
-      <a class="btn btn-ghost" href="{{ path('admin_dashboard_events') }}">Événements de l’année</a>
-      <a class="btn btn-ghost" href="{{ path('admin_stats') }}">Statistiques</a>
-    </div>
-  </div>
-  <div class="card">
-    <h3>Accès autorisés</h3>
-    <p>Ce profil est limité à la consultation de la facturation et des statistiques. Les autres modules restent masqués.</p>
-  </div>
-</section>
+<section class="workspace-heading"><div><span class="workspace-eyebrow">Espace de consultation</span><h1>Syndic / conseil syndical</h1><p>Suivez la facturation et les consommations de la copropriété.</p></div><span class="workspace-year">Année active <strong>{{ anneeActive }}</strong></span></section>
+<section class="workspace-section" aria-labelledby="syndic-links-title"><div class="workspace-section-heading"><div><h2 id="syndic-links-title">Vos accès</h2><p>Choisissez les informations à consulter.</p></div></div><div class="workspace-actions"><a class="workspace-action workspace-action-primary" href="{{ path('admin_facturation') }}"><strong>Facturation</strong><span>Consulter les montants et consommations</span></a><a class="workspace-action" href="{{ path('admin_dashboard_events') }}"><strong>Événements de l’année</strong><span>Retrouver les événements enregistrés</span></a><a class="workspace-action" href="{{ path('admin_stats') }}"><strong>Statistiques</strong><span>Explorer les données de consommation</span></a></div></section>
+<div class="workspace-note">Cet espace est destiné à la consultation.</div>
 {% endblock %}

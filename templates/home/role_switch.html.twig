@@ -1,20 +1,6 @@
 {% extends 'base.html.twig' %}
-
 {% block title %}Choix de l’espace{% endblock %}
-
 {% block body %}
-<section class="hero">
-  <div>
-    <h1>Choix de l’espace</h1>
-    <p>Ce compte peut accéder à l’espace copropriétaire et à l’espace syndic. Choisis l’espace à ouvrir.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="{{ path('copro_dashboard') }}">Entrer comme copropriétaire</a>
-      <a class="btn btn-ghost" href="{{ path('syndic_dashboard') }}">Entrer comme syndic</a>
-    </div>
-  </div>
-  <div class="card">
-    <h3>Rappel</h3>
-    <p>L’espace copropriétaire donne accès à tes lots et à ta facturation. L’espace syndic reste limité à la consultation de la facturation globale et des statistiques.</p>
-  </div>
-</section>
+<section class="workspace-heading"><div><span class="workspace-eyebrow">Bienvenue</span><h1>Choisissez votre espace</h1><p>Votre compte donne accès à deux espaces. Vous pourrez changer d’espace depuis le menu.</p></div></section>
+<section class="workspace-section" aria-label="Espaces disponibles"><div class="workspace-actions"><a class="workspace-action workspace-action-primary" href="{{ path('copro_dashboard') }}"><strong>Espace copropriétaire</strong><span>Accéder à vos lots, saisir vos index et consulter votre facturation.</span></a><a class="workspace-action" href="{{ path('syndic_dashboard') }}"><strong>Espace syndic</strong><span>Consulter la facturation globale et les statistiques.</span></a></div></section>
 {% endblock %}
