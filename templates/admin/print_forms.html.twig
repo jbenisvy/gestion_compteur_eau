@@ -52,8 +52,8 @@
             <strong>{{ forfaits.ec|default(75)|replace({'.': ','}) }} m³</strong> pour chaque compteur eau chaude.
           </p>
           <ul>
-            <li>Seul l'index N-1 est prérempli.</li>
-            <li>Les champs "Année en cours", commentaires et signature sont à compléter manuellement.</li>
+            <li>L'index N-1 et les informations enregistrées pour l'année en cours sont indiqués.</li>
+            <li>Les zones grisées restent à compléter manuellement.</li>
           </ul>
         </div>
 
@@ -64,12 +64,14 @@
               <div class="meter-title">Compteur eau chaude</div>
               <div class="meter-row"><span>Année précédente (N-1) :</span><span class="meter-box">{{ fiche.slots.cuisine_chaude.supprime ? 'Index masqué' : (fiche.slots.cuisine_chaude.indexN1 is not null ? fiche.slots.cuisine_chaude.indexN1 : '') }}</span></div>
               <div class="meter-row"><span>État compteur N-1 :</span><span class="meter-box">{{ fiche.slots.cuisine_chaude.etatN1 ?: '' }}</span></div>
+              {% if fiche.slots.cuisine_chaude.etatActuel %}<div class="meter-row"><span>État {{ annee }} :</span><span class="meter-box">{{ fiche.slots.cuisine_chaude.etatActuel }}</span></div>{% endif %}
               <div class="meter-row"><span>Année en cours :</span><span class="meter-box meter-box-fill"></span></div>
             </div>
             <div class="meter-card meter-card-cold">
               <div class="meter-title">Compteur eau froide</div>
               <div class="meter-row"><span>Année précédente (N-1) :</span><span class="meter-box">{{ fiche.slots.cuisine_froide.supprime ? 'Index masqué' : (fiche.slots.cuisine_froide.indexN1 is not null ? fiche.slots.cuisine_froide.indexN1 : '') }}</span></div>
               <div class="meter-row"><span>État compteur N-1 :</span><span class="meter-box">{{ fiche.slots.cuisine_froide.etatN1 ?: '' }}</span></div>
+              {% if fiche.slots.cuisine_froide.etatActuel %}<div class="meter-row"><span>État {{ annee }} :</span><span class="meter-box">{{ fiche.slots.cuisine_froide.etatActuel }}</span></div>{% endif %}
               <div class="meter-row"><span>Année en cours :</span><span class="meter-box meter-box-fill"></span></div>
             </div>
           </section>
@@ -80,12 +82,14 @@
               <div class="meter-title">Compteur eau chaude</div>
               <div class="meter-row"><span>Année précédente (N-1) :</span><span class="meter-box">{{ fiche.slots.sdb_chaude.supprime ? 'Index masqué' : (fiche.slots.sdb_chaude.indexN1 is not null ? fiche.slots.sdb_chaude.indexN1 : '') }}</span></div>
               <div class="meter-row"><span>État compteur N-1 :</span><span class="meter-box">{{ fiche.slots.sdb_chaude.etatN1 ?: '' }}</span></div>
+              {% if fiche.slots.sdb_chaude.etatActuel %}<div class="meter-row"><span>État {{ annee }} :</span><span class="meter-box">{{ fiche.slots.sdb_chaude.etatActuel }}</span></div>{% endif %}
               <div class="meter-row"><span>Année en cours :</span><span class="meter-box meter-box-fill"></span></div>
             </div>
             <div class="meter-card meter-card-cold">
               <div class="meter-title">Compteur eau froide</div>
               <div class="meter-row"><span>Année précédente (N-1) :</span><span class="meter-box">{{ fiche.slots.sdb_froide.supprime ? 'Index masqué' : (fiche.slots.sdb_froide.indexN1 is not null ? fiche.slots.sdb_froide.indexN1 : '') }}</span></div>
               <div class="meter-row"><span>État compteur N-1 :</span><span class="meter-box">{{ fiche.slots.sdb_froide.etatN1 ?: '' }}</span></div>
+              {% if fiche.slots.sdb_froide.etatActuel %}<div class="meter-row"><span>État {{ annee }} :</span><span class="meter-box">{{ fiche.slots.sdb_froide.etatActuel }}</span></div>{% endif %}
               <div class="meter-row"><span>Année en cours :</span><span class="meter-box meter-box-fill"></span></div>
             </div>
           </section>
@@ -93,8 +97,16 @@
 
         <div class="paper-comments">
           <div>Commentaires compteurs eau chaude :</div>
+          {% for piece, label in {cuisine: "Cuisine", sdb: "Salle de bains - WC"} %}
+            {% set commentaire = attribute(fiche.slots, piece ~ "_chaude").commentaire %}
+            {% if commentaire %}<div class="paper-saved-comment"><strong>{{ label }} :</strong> {{ commentaire|nl2br }}</div>{% endif %}
+          {% endfor %}
           <div class="paper-line paper-fill-zone"></div>
           <div>Commentaires compteurs eau froide :</div>
+          {% for piece, label in {cuisine: "Cuisine", sdb: "Salle de bains - WC"} %}
+            {% set commentaire = attribute(fiche.slots, piece ~ "_froide").commentaire %}
+            {% if commentaire %}<div class="paper-saved-comment"><strong>{{ label }} :</strong> {{ commentaire|nl2br }}</div>{% endif %}
+          {% endfor %}
           <div class="paper-line paper-fill-zone"></div>
         </div>
 

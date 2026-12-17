@@ -451,6 +451,11 @@ class SaisieIndexController extends AbstractController
                         $etatId = $item->getEtatId();
                     }
                     $item->setEtatId($etatId);
+                    // L'état sélectionné reste celui du compteur pour les prochaines années.
+                    if ($dto->etat instanceof EtatCompteur) {
+                        $dto->compteur->setEtatCompteur($dto->etat);
+                        $em->persist($dto->compteur);
+                    }
                     $item->setForfait($isForfaitLike);
                     $item->setIndexN1($indexN1 !== null ? (int)$indexN1 : null);
                     $item->setIndexN($indexN !== null ? (int)$indexN : null);

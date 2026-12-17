@@ -639,6 +639,11 @@ body.menu-open {
   margin-top: 8px;
 }
 
+.paper-saved-comment {
+  overflow-wrap: anywhere;
+  margin: 2px 0;
+}
+
 .paper-line {
   border-bottom: 1px solid #9c9c9c;
   height: 36px;

@@ -6,7 +6,7 @@
 <section class="hero">
   <div>
     <h1>Impression des fiches copropriétaires</h1>
-    <p>Choisissez l’année puis imprimez toutes les fiches ou uniquement une sélection.</p>
+    <p>Choisissez l’année, modifiez si nécessaire les informations de chaque lot, puis imprimez toutes les fiches ou uniquement une sélection.</p>
   </div>
 </section>
 
@@ -46,6 +46,7 @@
                 {% endif %}
                 - {{ row.lot.emplacement }}
               </label>
+              <a class="print-edit-lot" data-url="{{ path('saisie_index_form', {lotId: row.lot.id, annee: 2000}) }}" href="{{ path('saisie_index_form', {lotId: row.lot.id, annee: anneeActive}) }}">Modifier ce lot</a>
             </li>
           {% endfor %}
         </ul>
@@ -60,6 +61,14 @@
     if (!selectAll) {
       return;
     }
+    var year = document.getElementById('annee');
+    var links = document.querySelectorAll('.print-edit-lot');
+    year.addEventListener('input', function () {
+      var value = Number(year.value);
+      links.forEach(function (link) {
+        link.href = link.dataset.url.replace(/2000$/, value >= 2000 && value <= 2100 ? String(value) : '{{ anneeActive }}');
+      });
+    });
     var boxes = Array.prototype.slice.call(document.querySelectorAll('.lot-checkbox'));
     selectAll.addEventListener('change', function () {
       boxes.forEach(function (box) {

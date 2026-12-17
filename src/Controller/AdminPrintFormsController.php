@@ -115,10 +115,10 @@ class AdminPrintFormsController extends AbstractController
             }
 
             $slots = [
-                'cuisine_chaude' => ['indexN1' => null, 'etatN1' => null, 'description' => null, 'supprime' => false],
-                'sdb_chaude' => ['indexN1' => null, 'etatN1' => null, 'description' => null, 'supprime' => false],
-                'cuisine_froide' => ['indexN1' => null, 'etatN1' => null, 'description' => null, 'supprime' => false],
-                'sdb_froide' => ['indexN1' => null, 'etatN1' => null, 'description' => null, 'supprime' => false],
+                'cuisine_chaude' => ['indexN1' => null, 'etatN1' => null, 'etatActuel' => null, 'commentaire' => null, 'description' => null, 'supprime' => false],
+                'sdb_chaude' => ['indexN1' => null, 'etatN1' => null, 'etatActuel' => null, 'commentaire' => null, 'description' => null, 'supprime' => false],
+                'cuisine_froide' => ['indexN1' => null, 'etatN1' => null, 'etatActuel' => null, 'commentaire' => null, 'description' => null, 'supprime' => false],
+                'sdb_froide' => ['indexN1' => null, 'etatN1' => null, 'etatActuel' => null, 'commentaire' => null, 'description' => null, 'supprime' => false],
             ];
 
             foreach ($compteurs as $compteur) {
@@ -137,6 +137,9 @@ class AdminPrintFormsController extends AbstractController
                 $slots[$slotKey] = [
                     'indexN1' => $isSupprime ? null : $this->resolveIndexN1($prevItem, $currItem, $etatCodeById),
                     'etatN1' => $this->resolveEtatN1($prevItem, $currItem, $compteur, $etatLabelById, $etatCodeById),
+                    'etatActuel' => ($currItem ? $this->resolveEtatLabelFromId($currItem->getEtatId(), $etatLabelById, $etatCodeById) : null)
+                        ?? ($annee >= $anneeActive ? $compteur->getEtatCompteur()?->getLibelle() : null),
+                    'commentaire' => $currItem?->getCommentaire(),
                     'description' => $this->formatCompteurDescription($compteur),
                     'supprime' => $isSupprime,
                 ];
