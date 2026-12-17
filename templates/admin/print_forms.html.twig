@@ -6,6 +6,7 @@
 <div class="print-toolbar no-print">
   <a href="{{ path('admin_print_forms_select') }}" class="btn btn-ghost">Retour à la sélection</a>
   <button type="button" class="btn btn-primary" onclick="window.print()">Lancer l'impression</button>
+  <p id="print-overflow-warning" role="status" hidden>Certaines fiches occupent plusieurs pages. Leur en-tête est répété sur chaque page ; vérifiez l’aperçu avant impression.</p>
 </div>
 
 {% if fiches is empty %}
@@ -21,6 +22,7 @@
   <div class="paper-stack">
     {% for fiche in fiches %}
       <article class="paper-sheet">
+        <table class="paper-print-table"><thead><tr><th>
         <h2>Relevé de vos compteurs d'eau pour l'année : {{ annee }}</h2>
 
         <div class="paper-meta-grid">
@@ -43,6 +45,7 @@
           <span class="paper-value paper-fill-zone"></span>
         </div>
 
+        </th></tr></thead><tbody><tr><td>
         <div class="paper-instructions">
           <p>Merci de compléter les zones grisées et de déposer ce document accompagné des photos des compteurs. Le tout est à déposer dans la boîte aux lettres de Mr Dallot avant le 10 janvier.</p>
           <p>
@@ -114,8 +117,46 @@
           <div class="paper-sign-field paper-fill-zone">Date :</div>
           <div class="paper-sign-field paper-fill-zone">Signature :</div>
         </div>
+        </td></tr></tbody></table>
       </article>
     {% endfor %}
   </div>
 {% endif %}
+{% endblock %}
+
+{% block javascripts %}
+  {{ parent() }}
+  <script>
+    (function () {
+      var sheets = document.querySelectorAll('.paper-sheet');
+      var warning = document.getElementById('print-overflow-warning');
+      var tooLong = false;
+
+      function fitPrintedSheets() {
+        var probe = document.createElement('div');
+        probe.style.cssText = 'position:absolute;visibility:hidden;height:289mm;width:1px;';
+        document.body.appendChild(probe);
+        var pageHeight = probe.getBoundingClientRect().height;
+        probe.remove();
+        tooLong = false;
+        sheets.forEach(function (sheet) {
+          sheet.classList.remove('paper-compact', 'paper-compact-more');
+          if (sheet.getBoundingClientRect().height > pageHeight) {
+            sheet.classList.add('paper-compact');
+          }
+          if (sheet.getBoundingClientRect().height > pageHeight) {
+            sheet.classList.add('paper-compact-more');
+          }
+          if (sheet.getBoundingClientRect().height > pageHeight) {
+            tooLong = true;
+          }
+        });
+      }
+
+      window.addEventListener('beforeprint', fitPrintedSheets);
+      window.addEventListener('afterprint', function () {
+        if (warning) warning.hidden = !tooLong;
+      });
+    })();
+  </script>
 {% endblock %}

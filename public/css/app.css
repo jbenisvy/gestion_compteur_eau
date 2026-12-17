@@ -519,6 +519,10 @@ body.menu-open {
   page-break-after: auto;
 }
 
+.paper-print-table { width: 100%; border-collapse: collapse; }
+.paper-print-table th,
+.paper-print-table td { padding: 0; text-align: left; vertical-align: top; font-weight: normal; }
+
 .paper-sheet h2 {
   text-align: center;
   font-size: 1.85rem;
@@ -709,6 +713,8 @@ body.menu-open {
 
   .paper-stack {
     display: block;
+    width: 202mm;
+    max-width: 100%;
     gap: 0;
     background: #fff !important;
   }
@@ -729,6 +735,9 @@ body.menu-open {
     background: #fff !important;
   }
 
+  .paper-print-table thead { display: table-header-group; }
+  .paper-print-table thead tr { break-inside: avoid; }
+
   .paper-sheet + .paper-sheet {
     break-before: page;
     page-break-before: always;
@@ -744,6 +753,10 @@ body.menu-open {
   .paper-signature {
     gap: 4px;
   }
+
+  .paper-meta-grid { grid-template-columns: 1fr 1fr auto; }
+  .meter-columns,
+  .paper-signature { grid-template-columns: 1fr 1fr; }
 
   .paper-field {
     min-height: 34px;
@@ -840,6 +853,23 @@ body.menu-open {
   .meter-card-cold .meter-title {
     color: #111 !important;
   }
+
+  /* Compacte uniquement les fiches qui dépassent la hauteur imprimable A4. */
+  .paper-compact .paper-instructions { font-size: 0.65rem; line-height: 1.05; }
+  .paper-compact .paper-field { min-height: 29px; }
+  .paper-compact .meter-card { padding: 2px 4px; margin-bottom: 2px; }
+  .paper-compact .meter-row { font-size: 0.75rem; margin-bottom: 1px; }
+  .paper-compact .meter-box { min-height: 18px; }
+  .paper-compact .paper-comments { font-size: 0.75rem; line-height: 1.1; }
+  .paper-compact .paper-line { height: 17px; }
+  .paper-compact .paper-sign-field { min-height: 26px; }
+
+  .paper-compact-more .paper-instructions { font-size: 0.6rem; }
+  .paper-compact-more .paper-field { min-height: 25px; }
+  .paper-compact-more .meter-row { font-size: 0.7rem; }
+  .paper-compact-more .meter-box { min-height: 16px; }
+  .paper-compact-more .paper-comments { font-size: 0.7rem; }
+  .paper-compact-more .paper-line { height: 14px; }
 
   .paper-sheet:last-child {
     break-after: auto;
